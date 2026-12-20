@@ -3,6 +3,7 @@
 python -m app.cli list            show every open ticket
 python -m app.cli show GH-1041    show one ticket and its office
 python -m app.cli reply GH-1041   print the drafted reply
+python -m app.cli count           print how many tickets are open
 """
 
 import sys
@@ -21,6 +22,9 @@ def main(args):
     if command == "list":
         for t in tickets.list_open(conn):
             print(f"{t['id']}  {t['created']}  {t['topic']:<11} {t['name']}")
+        return 0
+    if command == "count":
+        print(len(tickets.list_open(conn)))
         return 0
     if command in ("show", "reply") and len(args) == 2:
         ticket = tickets.get_ticket(conn, args[1])
