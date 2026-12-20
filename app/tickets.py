@@ -10,6 +10,10 @@ from pathlib import Path
 
 from app import config
 
+PRIORITIES = ("low", "medium", "high")
+# Sample priorities live here because data/tickets.json must not change.
+SAMPLE_PRIORITIES = {"GH-1045": "high", "GH-1042": "high"}
+
 
 def connect(db_path=None):
     """Open the database. Create it from tickets.json if it doesn't exist yet."""
@@ -32,7 +36,8 @@ def create_tables(conn):
             topic TEXT NOT NULL,
             message TEXT NOT NULL,
             created TEXT NOT NULL,
-            status TEXT NOT NULL DEFAULT 'open'
+            status TEXT NOT NULL DEFAULT 'open',
+            priority TEXT NOT NULL DEFAULT 'medium'
         )"""
     )
     conn.commit()
@@ -42,12 +47,17 @@ def load_sample(conn, json_path=None):
     """Copy the sample tickets into the database."""
     path = Path(json_path or config.SAMPLE_TICKETS)
     for ticket in json.loads(path.read_text(encoding="utf-8")):
+        ticket = dict(ticket)
+        ticket.setdefault("priority", SAMPLE_PRIORITIES.get(ticket["id"], "medium"))
         add_ticket(conn, ticket)
 
 
 def add_ticket(conn, ticket):
+    priority = ticket.get("priority", "medium")
+    if priority not in PRIORITIES:
+        raise ValueError(f"Invalid priority: {priority!r}")
     conn.execute(
-        "INSERT INTO tickets (id, name, topic, message, created, status) VALUES (?, ?, ?, ?, ?, ?)",
+        "INSERT INTO tickets (id, name, topic, message, created, status, priority) VALUES (?, ?, ?, ?, ?, ?, ?)",
         (
             ticket["id"],
             ticket["name"],
@@ -55,6 +65,7 @@ def add_ticket(conn, ticket):
             ticket["message"],
             ticket["created"],
             ticket.get("status", "open"),
+            priority,
         ),
     )
     conn.commit()
@@ -67,9 +78,14 @@ def get_ticket(conn, ticket_id):
 
 
 def list_open(conn):
-    """Return every open ticket, oldest first."""
+    """Return every open ticket: high priority first, then medium, then low.
+
+    Inside each priority group, the oldest ticket comes first.
+    """
     rows = conn.execute(
-        "SELECT * FROM tickets WHERE status = 'open' ORDER BY created, id"
+        "SELECT * FROM tickets WHERE status = 'open' "
+        "ORDER BY CASE priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, "
+        "created, id"
     ).fetchall()
     return [dict(row) for row in rows]
 
