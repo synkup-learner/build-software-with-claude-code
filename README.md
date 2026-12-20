@@ -44,9 +44,10 @@ No laptop install allowed? Read `CODESPACE.md`.
 | Path | What it holds |
 |---|---|
 | `app/tickets.py` | Load, save and list tickets in `data/helpdesk.db` |
+| `app/offices.py` | The topic-to-office table and the reply templates |
 | `app/routing.py` | Pick the office for a ticket |
 | `app/replies.py` | Fill the reply templates |
-| `app/cli.py` | Run the app: `python -m app.cli list`, `python -m app.cli show GH-1041`, `python -m app.cli reply GH-1041`. `show` and `reply` need a ticket ID, such as GH-1041. |
+| `app/cli.py` | Run the app: `python -m app.cli list`, `python -m app.cli show GH-1041`, `python -m app.cli reply GH-1041`, `python -m app.cli count`. `show` and `reply` need a ticket ID, such as GH-1041. |
 | `app/config.py` | Settings, such as the database path |
 | `data/tickets.json` | The 12 sample tickets, GH-1041 to GH-1052. Every student is made up. |
 | `tests/` | The pytest tests. 2 fail on purpose. |
