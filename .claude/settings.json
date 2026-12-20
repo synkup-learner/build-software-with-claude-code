@@ -1,4 +1,13 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest *)"
+    ],
+    "deny": [
+      "Bash(rm *)",
+      "Bash(git push --force *)"
+    ]
+  },
   "hooks": {
     "PostToolUse": [
       {
