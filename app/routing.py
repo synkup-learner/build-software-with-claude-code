@@ -4,7 +4,7 @@
 OFFICES = {
     "Fees": "Accounts",
     "Exams": "Exam cell",
-    "IT Account": "IT desk",
+    "IT account": "IT desk",
     "Hostel": "Hostel warden",
     "Other": "Student services",
 }

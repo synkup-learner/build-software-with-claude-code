@@ -14,7 +14,7 @@ TEMPLATES = {
 
 def first_name(ticket):
     # "Rohan Mehta" -> "Rohan"
-    return ticket["name"].split()[-1]
+    return ticket["name"].split()[0]
 
 
 def limit_words(text, limit):
