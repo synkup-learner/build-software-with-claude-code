@@ -9,8 +9,8 @@ A small Python app. It stores tickets in SQLite, picks an office for each ticket
 
 ## Where things live
 
-- Topic to office: `OFFICES` in `app/routing.py`
-- Reply templates: `TEMPLATES` in `app/replies.py`
+- Topic to office: `OFFICES` in `app/offices.py`
+- Reply templates: `TEMPLATES` in `app/offices.py`
 - Tickets and the database: `app/tickets.py`
 - Feature specs: `specs/`
 

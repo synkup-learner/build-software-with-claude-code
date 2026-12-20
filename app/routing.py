@@ -1,13 +1,6 @@
 """Pick the office that handles a ticket."""
 
-# Each topic on the help-desk form goes to one office.
-OFFICES = {
-    "Fees": "Accounts",
-    "Exams": "Exam cell",
-    "IT account": "IT desk",
-    "Hostel": "Hostel warden",
-    "Other": "Student services",
-}
+from app.offices import OFFICES
 
 
 def office_for(ticket):
